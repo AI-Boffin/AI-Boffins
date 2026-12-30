@@ -1,47 +1,67 @@
 import LegalPage from '@/components/LegalPage';
 
 export const metadata = {
-  title: "Privacy Notice | AI Boffins",
-  description: "How AI Boffins handles enquiries and personal information.",
+  title: 'Privacy Notice | AI Boffins',
+  description:
+    'How IT Boffins Ltd (trading as AI Boffins) handles website enquiries, personal data, and UK GDPR rights.',
   alternates: { canonical: '/privacy' },
-  openGraph: { title: "Privacy Notice | AI Boffins", description: "How AI Boffins handles enquiries and personal information.", url: '/privacy' },
+  openGraph: {
+    title: 'Privacy Notice | AI Boffins',
+    description:
+      'How IT Boffins Ltd (trading as AI Boffins) handles website enquiries, personal data, and UK GDPR rights.',
+    url: '/privacy',
+  },
 };
 
 const sections = [
   {
-    "heading": "Who this notice covers",
-    "content": "AI Boffins is the trading name used on this website. For questions about personal information, contact info@aiboffins.co.uk or call 01908 410917. This notice covers website enquiries and service communications. Projects involving customer data need agreed data handling arrangements."
+    heading: 'Who we are (Data Controller)',
+    content:
+      'AI Boffins is a trading name and dedicated AI division of IT Boffins Ltd, a company registered in England and Wales (Company No. 12408554). Registered office: Unit 20, Tanners Drive, Blakelands, Milton Keynes, MK14 5BN. For any questions about personal data or to exercise your rights, contact info@aiboffins.co.uk (or hello@itboffins.com) or call 01908 410917 (Mon–Fri, 09:00–17:30).',
   },
   {
-    "heading": "Information you provide",
-    "content": "The enquiry form asks for your name, email, business name, optional phone number, service interest and message. We use this information to respond and discuss your requirements. You are not obliged to send an enquiry; without contact details we cannot reply. Do not send passwords, payment card details, sensitive personal information or confidential client files through the form."
+    heading: 'Information you provide',
+    content:
+      'When you submit our enquiry form, we collect your name, email address, company name, optional phone number, service interest, and message so we can respond and discuss your requirements. You are not obliged to submit an enquiry, though without contact details we cannot reply. Please do not enter passwords, payment card details, special-category personal data, or confidential client files into the website enquiry form. Our interactive Workflow Matcher and ROI Estimator run entirely in your browser and do not send your inputs to any third-party AI provider.',
   },
   {
-    "heading": "Why we use information",
-    "content": "We rely on our legitimate interests in responding to business enquiries, providing support and securing communications. If you request steps towards a contract with us personally or enter one, we may rely on those pre-contract steps or that contract. Billing and tax records may be kept to meet legal obligations. Submitting an enquiry does not subscribe you to marketing. Where marketing requires consent, it must be obtained separately."
+    heading: 'Lawful bases for processing',
+    content:
+      'Under UK GDPR and the Data Protection Act 2018, we rely on our legitimate interests in responding to business enquiries, preparing quotations, securing our website, and preventing spam or abuse. Where you ask us to prepare or enter into a service agreement, we rely on pre-contractual steps or performance of a contract. Accounting, tax, and statutory records are retained to meet UK legal obligations. Submitting an enquiry does not subscribe you to marketing emails; where consent is required for marketing, it is obtained separately.',
   },
   {
-    "heading": "Providers and sharing",
-    "content": "The contact form sends your enquiry through Plunk, an email delivery provider, to info@aiboffins.co.uk. Website hosting and mailbox providers may also process technical logs and messages. This enables us to deliver the website and answer enquiries. We do not sell enquiry information. Providers and AI tools for paid projects should be identified when agreeing each project."
+    heading: 'Service providers and data sharing',
+    content:
+      'We do not sell your personal information. To operate this website and answer enquiries, we use Vercel (website hosting and serverless request delivery), Plunk (transactional email delivery for enquiry form submissions), and Microsoft 365 (business email hosting for info@aiboffins.co.uk). Technical server logs (such as IP addresses for rate-limiting and abuse protection) are processed strictly to keep the site secure. For paid AI consultancy or automation projects, every AI and software provider involved is documented and agreed in writing before launch.',
   },
   {
-    "heading": "Storage and international processing",
-    "content": "Processing locations depend on the providers and settings used; UK-only storage is not promised. Any restricted international transfer must meet the applicable UK transfer requirements, using adequacy or appropriate safeguards where required. Contact us for the providers, locations and safeguards relevant to your enquiry or project."
+    heading: 'Storage and international transfers',
+    content:
+      'Infrastructure locations depend on the hosting and email providers used; UK-only storage is not promised by default unless specifically configured for a paid project. Where personal data is transferred outside the UK, we ensure applicable UK transfer safeguards are in place (such as UK adequacy regulations, the UK International Data Transfer Agreement, or approved standard contractual clauses).',
   },
   {
-    "heading": "Retention",
-    "content": "Enquiries and correspondence are kept for the time needed to answer the enquiry, manage resulting work and resolve relevant complaints or disputes. Retention depends on whether an enquiry leads to a project, ongoing support, a legal obligation or a dispute. Unrelated enquiry material is not needed indefinitely. Contract and accounting records may require longer retention under applicable law."
+    heading: 'Data retention',
+    content:
+      'We retain enquiry and client records only for as long as needed to answer your enquiry, deliver agreed services, resolve disputes, and meet UK statutory or accounting obligations (typically up to 6 years for financial and contract records). Unconverted enquiries are reviewed periodically and deleted when no longer required.',
   },
   {
-    "heading": "Your rights and complaints",
-    "content": "Depending on the circumstances, you can request access, correction, deletion, restriction or portability. You can object to processing based on legitimate interests. You have an absolute right to object to direct marketing and can withdraw any consent without affecting earlier lawful processing. Contact info@aiboffins.co.uk. Requests are normally answered within one month; where an extension is legally permitted, we will explain it. Identity checks may be necessary. You can also complain to the Information Commissioner's Office at ico.org.uk/make-a-complaint/."
+    heading: 'Your UK GDPR rights and complaints',
+    content:
+      'Depending on the lawful basis, you have the right to request access to your personal data, correction of inaccurate data, erasure, restriction of processing, data portability, or to object to processing based on legitimate interests. You have an absolute right to object to direct marketing at any time. To exercise any right, email info@aiboffins.co.uk; we respond within one calendar month (subject to identity verification where necessary). You also have the right to lodge a complaint with the Information Commissioner’s Office (ICO) at ico.org.uk/make-a-complaint/.',
   },
   {
-    "heading": "Cookies, automated decisions and updates",
-    "content": "The current application code does not include analytics or advertising trackers. See our cookie notice. The enquiry form does not make automated decisions with legal or similarly significant effects. We update this notice when the website or processing changes. Continued website use is not consent to new processing purposes."
-  }
+    heading: 'Cookies, automated decisions and updates',
+    content:
+      'This website does not set analytics, advertising, or marketing cookies — see our Cookie Notice for full details. We do not use the enquiry form to make solely automated decisions with legal or similarly significant effects. We keep this notice under review and update it when our services or processing practices change.',
+  },
 ];
 
 export default function Page() {
-  return <LegalPage title="Privacy Notice" introduction="How AI Boffins handles enquiries and personal information." sections={sections} />;
+  return (
+    <LegalPage
+      title="Privacy Notice"
+      introduction="How IT Boffins Ltd (trading as AI Boffins) handles enquiries, personal information, and your rights under UK GDPR."
+      sections={sections}
+    />
+  );
 }

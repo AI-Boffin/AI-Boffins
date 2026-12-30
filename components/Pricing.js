@@ -1,93 +1,105 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, BarChart3, Bot, Check, FileText, GraduationCap, Star } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowRight,
+  BarChart3,
+  Bot,
+  Check,
+  FileText,
+  GraduationCap,
+  Layers,
+  Star,
+} from 'lucide-react';
 
 const services = [
   {
+    key: 'customer-enquiry',
+    code: '01',
     name: 'Customer Enquiry Assistant',
     shortName: 'Enquiries',
-    description: 'AI-assisted FAQs, enquiry capture, booking prompts and live handoff',
+    description: 'AI-assisted FAQs, enquiry capture, booking prompts and live human handoff.',
     icon: Bot,
     basePrice: '£59',
     proPrice: '£119',
     setupFee: '£399',
-    installTime: '1-2 days',
+    installTime: '1–2 days',
     features: [
       'Website enquiry assistant',
-      'Up to 75 conversations/month',
-      'FAQ and service-page training',
+      'Up to 75 conversations / month',
+      'FAQ & service-page grounding',
       'Lead capture email alerts',
-      'Safe-use handover notes'
+      'Safe-use handover notes',
     ],
     proFeatures: [
-      'Up to 300 conversations/month',
-      'Quote request forms',
+      'Up to 300 conversations / month',
+      'Custom quote intake forms',
       'WhatsApp or Facebook handoff',
       'Monthly conversation review',
-      'Priority tweaks and support',
-      'More knowledge sources'
+      'Priority tweaks & Milton Keynes support',
+      'Expanded knowledge sources',
     ],
-    color: 'from-blue-500 to-primary'
   },
   {
+    key: 'lead-follow-up',
+    code: '02',
     name: 'Lead & Quote Follow-Up',
     shortName: 'Follow-Up',
-    description: 'Follow-up workflows for quotes, warm leads and slow sales admin',
+    description: 'Automated chasers for quotes, warm leads and slow sales admin.',
     icon: BarChart3,
     basePrice: '£79',
     proPrice: '£149',
     setupFee: '£499',
-    installTime: '2-5 days',
+    installTime: '2–5 days',
     features: [
       'One lead source connected',
       'Quote chaser email sequence',
       'CRM pipeline tidy-up',
-      'AI follow-up templates',
-      'Weekly missed-lead summary'
+      'AI follow-up draft templates',
+      'Weekly missed-lead summary',
     ],
     proFeatures: [
-      'Multiple lead sources',
-      'Custom CRM stages',
-      'Sales dashboard',
-      'Proposal and reply templates',
+      'Multiple lead sources & Xero/CRM hooks',
+      'Custom CRM deal stages',
+      'Live sales visibility dashboard',
+      'Proposal & reply template pack',
       'Team workflow training',
-      'Monthly optimisation call'
+      'Monthly optimisation check-in',
     ],
-    color: 'from-accent to-green-600'
   },
   {
+    key: 'admin-documents',
+    code: '03',
     name: 'Admin & Document Assistant',
-    shortName: 'Admin',
-    description: 'Meeting notes, document summaries, forms and paperwork automation',
+    shortName: 'Admin & Docs',
+    description: 'Meeting notes, document summaries, forms and paperwork extraction.',
     icon: FileText,
     basePrice: '£69',
     proPrice: '£139',
     setupFee: '£449',
-    installTime: '2-5 days',
+    installTime: '2–5 days',
     features: [
-      'Meeting notes workflow',
+      'Meeting notes & action workflow',
       'Document summary templates',
-      'Reusable prompt library',
-      'One admin automation',
-      'Basic team training'
+      'Reusable team prompt library',
+      'One core admin automation',
+      'Team handover walkthrough',
     ],
     proFeatures: [
-      'Three admin automations',
-      'Invoice or form extraction',
-      'Microsoft 365 or Google setup',
-      'Approval steps and checks',
-      'Department prompt packs',
-      'Monthly support slot'
+      'Three custom admin automations',
+      'Supplier invoice or form extraction',
+      'Microsoft 365 or Google Workspace setup',
+      'Approval checkpoints & audit trail',
+      'Department-specific prompt packs',
+      'Monthly support & tuning slot',
     ],
-    color: 'from-purple-500 to-primary'
   },
   {
+    key: 'ai-training',
+    code: '04',
     name: 'AI Consultancy & Crash Course',
     shortName: 'Training',
-    description: 'A practical AI crash course and consultancy session for your team',
+    description: 'Practical AI crash course and consultancy workshop for your whole team.',
     icon: GraduationCap,
     basePrice: '£360',
     proPrice: '£780',
@@ -96,273 +108,280 @@ const services = [
     baseLabel: 'Crash Course',
     proLabel: 'Half-Day Workshop',
     features: [
-      '2-hour remote crash course',
-      'Up to 8 attendees',
-      'ChatGPT and Copilot basics',
-      'Safe AI use and data guidance',
-      'Prompt pack and 30-day plan'
+      '2-hour live remote crash course',
+      'Up to 8 team attendees',
+      'ChatGPT & Microsoft Copilot essentials',
+      'UK GDPR safe-use & data checklist',
+      'Role prompt pack & 30-day plan',
     ],
     proFeatures: [
-      'Half-day remote workshop',
-      'Up to 20 attendees',
-      'Role-specific business exercises',
-      'AI opportunity mapping',
-      'Management Q&A',
-      'Follow-up action report'
+      'Half-day remote or Milton Keynes onsite',
+      'Up to 20 team attendees',
+      'Role-specific live business exercises',
+      'AI workflow opportunity mapping',
+      'Leadership Q&A & policy guidance',
+      'Written 30-day action report',
     ],
-    color: 'from-orange-500 to-accent'
-  }
+  },
 ];
 
 export default function Pricing() {
-  const [visibleCards, setVisibleCards] = useState([]);
   const [selectedService, setSelectedService] = useState(0);
-  const cardRefs = useRef([]);
+  const service = services[selectedService];
+  const Icon = service.icon;
+  const baseTitle = service.baseLabel || 'Base';
+  const proTitle = service.proLabel || 'Pro';
+  const isTraining = service.setupFee === '£0';
 
-
-  useEffect(() => {
-    const observers = cardRefs.current.map((ref, index) => {
-      if (!ref) return null;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisibleCards(prev => [...new Set([...prev, index])]);
-          }
-        },
-        { threshold: 0.1 }
+  const handleSelectPlan = (serviceKey, planLabel) => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('aiboffins:prefill', {
+          detail: {
+            service: serviceKey,
+            note: `Interested in pricing for: ${planLabel}`,
+          },
+        })
       );
-
-      observer.observe(ref);
-      return observer;
-    });
-
-    return () => {
-      observers.forEach(observer => observer?.disconnect());
-    };
-  }, []);
+    }
+  };
 
   return (
-    <section id="pricing" className="py-20 bg-gradient-to-b from-secondary/30 to-white">
+    <section
+      id="pricing"
+      className="py-20 md:py-28 bg-boffin-deep border-b border-white/10 relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-6 mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium">
-            Transparent SME Pricing
+        {/* Header */}
+        <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="eyebrow-mono">03 // FIXED UPFRONT PRICING</div>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em]">
+              Practical AI help,{' '}
+              <span className="text-boffin-mint">priced for UK SMEs</span>
+              <span className="text-boffin-tangerine">.</span>
+            </h2>
           </div>
-
-          <h2 className="text-4xl md:text-5xl font-montserrat font-bold text-gray-900">
-            Practical AI help,{' '}
-            <span className="text-accent">priced for small teams</span>
-          </h2>
-
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We price below typical UK AI consultancy and workshop rates while keeping enough room for proper setup,
-            training and support. Automation services have a one-off setup fee plus monthly support.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-boffin-muted text-base sm:text-lg leading-relaxed">
+              Clear indicative starting prices (exclusive of VAT) confirmed in a written fixed quote valid for 30 days before any work starts.
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {services.map((service, index) => {
-            const Icon = service.icon;
+        {/* Service Selector Tabs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/20 bg-boffin-void mb-10">
+          {services.map((s, idx) => {
+            const TabIcon = s.icon;
+            const active = selectedService === idx;
             return (
               <button
-                key={index}
-                onClick={() => setSelectedService(index)}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-full border-2 transition-all duration-300 ${
-                  selectedService === index
-                    ? 'border-accent bg-accent text-white'
-                    : 'border-gray-200 hover:border-primary/50 hover:bg-primary/5'
+                key={s.key}
+                type="button"
+                onClick={() => setSelectedService(idx)}
+                className={`px-4 py-4 text-left border-r border-b lg:border-b-0 border-white/15 last:border-r-0 transition-all flex items-center gap-3 ${
+                  active
+                    ? 'bg-boffin-tangerine text-boffin-tangerine-ink font-bold'
+                    : 'text-boffin-muted hover:bg-boffin-harbour hover:text-white'
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                <span className="text-sm font-medium">{service.shortName}</span>
+                <TabIcon className="h-5 w-5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] opacity-80">{s.code}</div>
+                  <div className="text-sm font-semibold truncate">{s.shortName}</div>
+                </div>
               </button>
             );
           })}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-16 max-w-4xl mx-auto">
-          {(() => {
-            const service = services[selectedService];
-            const Icon = service.icon;
-            const baseTitle = service.baseLabel || 'Base';
-            const proTitle = service.proLabel || 'Pro';
-            const isTraining = service.setupFee === '£0';
-
-            return (
-              <>
-                <div
-                  ref={el => cardRefs.current[0] = el}
-                  className={`transform transition-all duration-700 ${
-                    visibleCards.includes(0)
-                      ? 'translate-y-0 opacity-100'
-                      : 'translate-y-0 opacity-100'
-                  }`}
-                >
-                  <Card className="h-full border-2 border-gray-200 hover:shadow-lg transition-shadow duration-300">
-                    <CardHeader className="text-center pb-4">
-                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} p-4 mx-auto mb-4`}>
-                        <Icon className="h-8 w-8 text-white" />
-                      </div>
-                      <CardTitle className="text-xl font-montserrat font-bold text-gray-900 mb-2">
-                        {service.name} - {baseTitle}
-                      </CardTitle>
-                      <CardDescription className="text-gray-600 mb-4">
-                        {service.description}
-                      </CardDescription>
-
-                      <div className="space-y-2">
-                        {!isTraining && (
-                          <>
-                            <div className="text-sm text-gray-500">Setup Fee</div>
-                            <div className="text-2xl font-bold text-primary">
-                              {service.setupFee}
-                            </div>
-                            <div className="text-sm text-gray-500 mt-4">Monthly</div>
-                          </>
-                        )}
-                        <div className="text-3xl font-montserrat font-bold text-gray-900">
-                          {service.basePrice}
-                          {!isTraining && <span className="text-base font-normal text-gray-500">/month</span>}
-                        </div>
-                        <div className="text-sm text-gray-500">Typical setup: {service.installTime}</div>
-                      </div>
-                    </CardHeader>
-
-                    <CardContent className="pt-0">
-                      <ul className="space-y-3 mb-6">
-                        {service.features.map((feature, featureIndex) => (
-                          <li key={featureIndex} className="flex items-start text-sm text-gray-700">
-                            <Check className="h-4 w-4 text-accent mr-3 mt-0.5 flex-shrink-0" />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <a
-                        href="/#contact"
-                        className="inline-flex items-center justify-center gap-2 rounded-md w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 h-auto group transition-all duration-300"
-                      >
-                        Get Started
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </a>
-                    </CardContent>
-                  </Card>
+        {/* Tier Comparison Cards */}
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-14">
+          {/* Base Card */}
+          <div className="bg-boffin-harbour/90 border border-white/20 p-7 sm:p-8 flex flex-col justify-between">
+            <div className="space-y-6">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-boffin-mint">
+                    STARTER TIER // {baseTitle.toUpperCase()}
+                  </span>
+                  <h3 className="font-display font-bold text-2xl text-white mt-1">
+                    {service.name}
+                  </h3>
                 </div>
+                <div className="w-11 h-11 bg-boffin-void border border-white/20 flex items-center justify-center flex-shrink-0">
+                  <Icon className="h-5 w-5 text-boffin-mint" />
+                </div>
+              </div>
 
-                <div
-                  ref={el => cardRefs.current[1] = el}
-                  className={`transform transition-all duration-700 ${
-                    visibleCards.includes(1)
-                      ? 'translate-y-0 opacity-100'
-                      : 'translate-y-0 opacity-100'
-                  }`}
-                  style={{ transitionDelay: '150ms' }}
-                >
-                  <Card className="h-full border-2 border-accent shadow-lg hover:shadow-xl transition-shadow duration-300 relative">
-                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-medium shadow-lg">
-                      <div className="flex items-center space-x-1">
-                        <Star className="h-4 w-4" />
-                        <span>Best Value</span>
-                      </div>
+              <p className="text-sm text-boffin-muted leading-relaxed">{service.description}</p>
+
+              {/* Price Readout */}
+              <div className="bg-boffin-void border border-white/15 p-5 flex items-end justify-between gap-4">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-boffin-muted">
+                    {isTraining ? 'ONE-OFF SESSION' : 'MONTHLY SUPPORT'}
+                  </div>
+                  <div className="font-display font-bold text-4xl text-white mt-1">
+                    {service.basePrice}
+                    {!isTraining && (
+                      <span className="font-mono text-sm font-normal text-boffin-muted">/mo</span>
+                    )}
+                  </div>
+                </div>
+                <div className="text-right font-mono">
+                  {!isTraining && (
+                    <div className="text-xs text-boffin-tangerine font-bold">
+                      Setup: {service.setupFee}
                     </div>
-
-                    <CardHeader className="text-center pb-4 pt-8">
-                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} p-4 mx-auto mb-4`}>
-                        <Icon className="h-8 w-8 text-white" />
-                      </div>
-                      <CardTitle className="text-xl font-montserrat font-bold text-gray-900 mb-2">
-                        {service.name} - {proTitle}
-                      </CardTitle>
-                      <CardDescription className="text-gray-600 mb-4">
-                        More scope, more training and more support for teams ready to embed AI properly.
-                      </CardDescription>
-
-                      <div className="space-y-2">
-                        {!isTraining && (
-                          <>
-                            <div className="text-sm text-gray-500">Setup Fee</div>
-                            <div className="text-2xl font-bold text-primary">
-                              {service.setupFee}
-                            </div>
-                            <div className="text-sm text-gray-500 mt-4">Monthly</div>
-                          </>
-                        )}
-                        <div className="text-3xl font-montserrat font-bold text-gray-900">
-                          {service.proPrice}
-                          {!isTraining && <span className="text-base font-normal text-gray-500">/month</span>}
-                        </div>
-                        <div className="text-sm text-gray-500">Typical setup: {service.installTime}</div>
-                      </div>
-                    </CardHeader>
-
-                    <CardContent className="pt-0">
-                      <ul className="space-y-3 mb-6">
-                        {service.proFeatures.map((feature, featureIndex) => (
-                          <li key={featureIndex} className="flex items-start text-sm text-gray-700">
-                            <Check className="h-4 w-4 text-accent mr-3 mt-0.5 flex-shrink-0" />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <a
-                        href="/#contact"
-                        className="inline-flex items-center justify-center gap-2 rounded-md w-full bg-accent hover:bg-accent/90 text-white font-semibold py-3 h-auto group transition-all duration-300"
-                      >
-                        Ask About This
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </a>
-                    </CardContent>
-                  </Card>
+                  )}
+                  <div className="text-[11px] text-boffin-muted mt-0.5">
+                    Lead time: {service.installTime}
+                  </div>
                 </div>
-              </>
-            );
-          })()}
-        </div>
+              </div>
 
-        <div className="text-center mb-16">
-          <div className="bg-gradient-to-r from-primary to-accent p-8 rounded-3xl text-white">
-            <h3 className="text-2xl font-montserrat font-bold mb-4">
-              Want a managed AI starter package?
-            </h3>
-            <p className="text-lg opacity-90 mb-6">
-              Combine a crash course, one enquiry or admin workflow, and 90 days of support.
-            </p>
-            <div className="text-4xl font-bold mb-4">£249/month</div>
-            <p className="text-sm opacity-90 mb-6">Setup: £995 | Minimum term: 3 months</p>
+              <ul className="space-y-3">
+                {service.features.map((feat) => (
+                  <li key={feat} className="flex items-start gap-3 text-sm text-white/90">
+                    <Check className="h-4 w-4 text-boffin-mint mt-0.5 flex-shrink-0" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <a
               href="/#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-white text-primary px-8 py-4 h-auto font-semibold hover:shadow-lg transition-all duration-300"
+              onClick={() => handleSelectPlan(service.key, `${service.name} (${baseTitle})`)}
+              className="btn-boffin-outline w-full justify-center mt-8 py-3.5 text-sm font-semibold"
             >
-              Ask About Starter Package
+              <span>Get Started with {baseTitle}</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          {/* Pro / Best Value Card */}
+          <div className="hud-corners bg-boffin-sailor border-2 border-boffin-tangerine shadow-boffin-orange-lg p-7 sm:p-8 flex flex-col justify-between relative">
+            <div className="absolute -top-3.5 right-6 bg-boffin-tangerine text-boffin-tangerine-ink px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+              <Star className="h-3.5 w-3.5 fill-current" />
+              <span>Best Value</span>
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-boffin-tangerine">
+                    FULL SCOPE // {proTitle.toUpperCase()}
+                  </span>
+                  <h3 className="font-display font-bold text-2xl text-white mt-1">
+                    {service.name}
+                  </h3>
+                </div>
+                <div className="w-11 h-11 bg-boffin-tangerine/20 border border-boffin-tangerine flex items-center justify-center flex-shrink-0">
+                  <Icon className="h-5 w-5 text-boffin-tangerine" />
+                </div>
+              </div>
+
+              <p className="text-sm text-boffin-muted leading-relaxed">
+                Expanded capacity, deeper integrations and ongoing optimisation for teams embedding AI properly.
+              </p>
+
+              {/* Price Readout */}
+              <div className="bg-boffin-void border border-boffin-tangerine/40 p-5 flex items-end justify-between gap-4">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-boffin-muted">
+                    {isTraining ? 'ONE-OFF WORKSHOP' : 'MONTHLY SUPPORT'}
+                  </div>
+                  <div className="font-display font-bold text-4xl text-white mt-1">
+                    {service.proPrice}
+                    {!isTraining && (
+                      <span className="font-mono text-sm font-normal text-boffin-muted">/mo</span>
+                    )}
+                  </div>
+                </div>
+                <div className="text-right font-mono">
+                  {!isTraining && (
+                    <div className="text-xs text-boffin-mint font-bold">
+                      Setup: {service.setupFee}
+                    </div>
+                  )}
+                  <div className="text-[11px] text-boffin-muted mt-0.5">
+                    Lead time: {service.installTime}
+                  </div>
+                </div>
+              </div>
+
+              <ul className="space-y-3">
+                {service.proFeatures.map((feat) => (
+                  <li key={feat} className="flex items-start gap-3 text-sm text-white">
+                    <Check className="h-4 w-4 text-boffin-tangerine mt-0.5 flex-shrink-0" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href="/#contact"
+              onClick={() => handleSelectPlan(service.key, `${service.name} (${proTitle})`)}
+              className="btn-boffin-primary w-full justify-center mt-8 py-3.5 text-sm"
+            >
+              <span>Ask About {proTitle}</span>
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>
 
-        <div className="text-center space-y-8">
-          <div className="bg-gradient-to-r from-primary/5 to-accent/5 p-8 rounded-3xl border border-gray-100">
-            <h3 className="text-2xl font-montserrat font-bold text-gray-900 mb-4">
-              Not sure where AI would help?
-            </h3>
-            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Book a free AI review and we will identify the most realistic first workflow, the tools involved and
-              the training your team would need.
-            </p>
-            <a
-              href="/#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary hover:bg-primary/90 text-white px-8 py-4 h-auto font-semibold"
-            >
-              Book Free AI Review
-            </a>
-          </div>
+        {/* Managed AI Starter Package Spotlight */}
+        <div className="bg-boffin-void border border-boffin-mint/45 shadow-boffin-mint-lg p-7 sm:p-10">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-boffin-mint">
+                <Layers className="h-4 w-4" />
+                <span>ALL-IN-ONE BUNDLE // MOST POPULAR FOR NEW TEAMS</span>
+              </div>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
+                Managed AI Starter Package<span className="text-boffin-tangerine">.</span>
+              </h3>
+              <p className="text-boffin-muted text-base leading-relaxed">
+                Combine a full team AI crash course, one complete enquiry, follow-up or admin workflow build, and 90 days of hands-on Milton Keynes optimisation and support.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
-            <span>All setup projects include handover training</span>
-            <span>GDPR-aware implementation guidance</span>
-            <span>UK-based support team</span>
-            <span>Remote and onsite options available</span>
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-5 lg:border-l lg:border-white/15 lg:pl-8">
+              <div className="lg:text-right">
+                <div className="font-display font-bold text-4xl text-white">
+                  £249<span className="font-mono text-base font-normal text-boffin-muted">/month + VAT</span>
+                </div>
+                <div className="font-mono text-xs text-boffin-tangerine mt-1">
+                  Setup: £995 + VAT · Minimum term: 3 months
+                </div>
+              </div>
+
+              <a
+                href="/#contact"
+                onClick={() =>
+                  handleSelectPlan(
+                    'starter-package',
+                    'Managed AI Starter Package (£249/mo + £995 setup)'
+                  )
+                }
+                className="btn-boffin-mint text-sm px-6 py-3.5 whitespace-nowrap"
+              >
+                <span>Ask About Starter Package</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
+        </div>
+
+        {/* Footnote Strip */}
+        <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-boffin-muted/80">
+          <span>[✓] All prices exclusive of VAT</span>
+          <span>[✓] Handover training included</span>
+          <span>[✓] UK GDPR-aware governance</span>
+          <span>[✓] Fixed 30-day written quotes</span>
         </div>
       </div>
     </section>

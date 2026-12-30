@@ -3,55 +3,196 @@
 @tailwind utilities;
 
 :root {
-  --radius: 0.5rem;
+  --radius: 2px;
+  --boffin-void: #04151e;
+  --boffin-deep: #06202d;
+  --boffin-harbour: #092e3f;
+  --boffin-sailor: #0f445c;
+  --boffin-slate: #165470;
+  --boffin-tangerine: #ff8449;
+  --boffin-tangerine-hover: #ff9a68;
+  --boffin-mint: #2be39b;
+  --boffin-cyan: #22d3ee;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-  
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--boffin-deep);
+    color: #ffffff;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-boffin-deep text-white font-sans antialiased;
+    overflow-x: hidden;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-montserrat;
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background-color: #ff8449;
+    color: #082533;
   }
 }
 
-@layer components {
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.6s ease-out;
+@layer utilities {
+  /* Blueprint technical grid background */
+  .bg-tech-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
-  
-  .animate-on-scroll.in-view {
-    opacity: 1;
-    transform: translateY(0);
+
+  .bg-tech-grid-fine {
+    background-image:
+      linear-gradient(to right, rgba(43, 227, 155, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43, 227, 155, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .bg-tech-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Boffins architectural panel */
+  .boffin-panel {
+    background-color: rgba(9, 46, 63, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+  }
+
+  .boffin-panel-elevated {
+    background-color: rgba(15, 68, 92, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Signature Boffins hard-offset primary CTA button */
+  .btn-boffin-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-boffin-tangerine text-boffin-tangerine-ink font-semibold px-6 py-3.5 transition-all duration-150;
+    border: 1px solid #ff8449;
+    box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.16);
+  }
+
+  .btn-boffin-primary:hover {
+    @apply bg-boffin-tangerine-hover -translate-x-0.5 -translate-y-0.5;
+    box-shadow: 6px 6px 0px rgba(43, 227, 155, 0.55);
+  }
+
+  .btn-boffin-primary:active {
+    @apply translate-x-0 translate-y-0;
+    box-shadow: 2px 2px 0px rgba(43, 227, 155, 0.4);
+  }
+
+  .btn-boffin-mint {
+    @apply inline-flex items-center justify-center gap-2 bg-boffin-mint text-boffin-void font-semibold px-6 py-3.5 transition-all duration-150;
+    border: 1px solid #2be39b;
+    box-shadow: 4px 4px 0px #ff8449;
+  }
+
+  .btn-boffin-mint:hover {
+    @apply -translate-x-0.5 -translate-y-0.5;
+    background-color: #46eeac;
+    box-shadow: 6px 6px 0px #ff8449;
+  }
+
+  .btn-boffin-outline {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-white font-medium px-6 py-3.5 transition-all duration-150;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+  }
+
+  .btn-boffin-outline:hover {
+    @apply border-boffin-mint text-boffin-mint bg-boffin-mint/10;
+  }
+
+  /* Corner HUD reticles */
+  .hud-corners {
+    position: relative;
+  }
+  .hud-corners::before,
+  .hud-corners::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  .hud-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid #ff8449;
+    border-left: 2px solid #ff8449;
+  }
+  .hud-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid #2be39b;
+    border-right: 2px solid #2be39b;
+  }
+
+  .eyebrow-mono {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-boffin-tangerine;
   }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+/* Custom range slider styling for ROI Calculator */
+input[type='range'].boffin-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].boffin-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #ff8449;
+  border: 2px solid #04151e;
+  box-shadow: 0 0 0 2px #2be39b;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].boffin-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].boffin-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #ff8449;
+  border: 2px solid #04151e;
+  border-radius: 0;
+  box-shadow: 0 0 0 2px #2be39b;
+  cursor: pointer;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #04151e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E4B7C;
-  border-radius: 3px;
+  background: #165470;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2DBE7F;
+  background: #ff8449;
 }

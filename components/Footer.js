@@ -1,9 +1,18 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook, ArrowUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Facebook,
+  ArrowUp,
+  ExternalLink,
+  ShieldCheck,
+} from 'lucide-react';
 import Link from 'next/link';
+import BoffinLogo from '@/components/BoffinLogo';
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2026);
@@ -16,218 +25,210 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-
   return (
-    <footer className="bg-primary text-white">
-      {/* Main Footer */}
+    <footer className="bg-boffin-void text-white border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="space-y-6">
-            <div>
-              <a
-                href="/"
-                className="cursor-pointer"
-              >
-                <div className="font-montserrat font-bold text-2xl mb-2">
-                  AI <span className="text-accent">Boffins</span>
-                </div>
-              </a>
-              <p className="text-white/80 text-sm">
-                Sister company to IT Boffins
-              </p>
-            </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <a href="/" aria-label="AI Boffins home" className="inline-block">
+              <BoffinLogo compact showSub={false} />
+            </a>
 
-            <p className="text-white/90 leading-relaxed">
-              Practical AI workflows, consultancy and crash-course training for UK SMEs that want useful adoption without the jargon.
+            <p className="text-boffin-muted text-sm leading-relaxed">
+              Practical AI workflows, ChatGPT &amp; Copilot crash courses, and permission-scoped MCP automations for UK SMEs. Dedicated AI division of{' '}
+              <a
+                href="https://itboffins.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white underline hover:text-boffin-tangerine transition-colors"
+              >
+                IT Boffins Ltd
+              </a>
+              .
             </p>
 
-            {/* Trust Badges */}
-            <div className="flex flex-wrap gap-2">
-              <span className="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-medium">
-                UK-Based
+            <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <a
+                href="https://registry.blockmarktech.com/certificates/6af5d61e-bbeb-4d89-8d04-b60654d9de5f/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-boffin-mint/40 bg-boffin-mint/10 text-boffin-mint hover:bg-boffin-mint/20 px-2.5 py-1 inline-flex items-center gap-1 transition-colors"
+              >
+                <ShieldCheck className="h-3 w-3" />
+                Cyber Essentials
+              </a>
+              <span className="border border-white/20 text-boffin-muted px-2.5 py-1">
+                UK GDPR-Aware
               </span>
-              <span className="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-medium">
-                Team-Focused
-              </span>
-              <span className="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-medium">
-                GDPR-Aware
+              <span className="border border-boffin-tangerine/40 text-boffin-tangerine px-2.5 py-1">
+                Fixed Quotes
               </span>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-montserrat font-semibold text-lg mb-6 text-white">
-              Quick Links
+          {/* Navigation Column */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-boffin-tangerine mb-5">
+              Explore
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-3 text-sm text-boffin-muted">
               <li>
-                <a
-                  href="/"
-                  className="text-white/80 hover:text-accent transition-colors text-sm"
-                >
-                  Home
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#solutions"
-                  className="text-white/80 hover:text-accent transition-colors text-sm"
-                >
+                <a href="/#solutions" className="hover:text-white transition-colors">
                   AI Services
                 </a>
               </li>
               <li>
-                <a
-                  href="/#how-it-works"
-                  className="text-white/80 hover:text-accent transition-colors text-sm"
-                >
-                  How It Works
+                <a href="/#ai-lab" className="hover:text-white transition-colors">
+                  Workflow Matcher
                 </a>
               </li>
               <li>
-                <a
-                  href="/#pricing"
-                  className="text-white/80 hover:text-accent transition-colors text-sm"
-                >
+                <a href="/#roi-calculator" className="hover:text-white transition-colors">
+                  ROI Estimator
+                </a>
+              </li>
+              <li>
+                <a href="/#pricing" className="hover:text-white transition-colors">
                   Pricing
                 </a>
               </li>
               <li>
-                <a
-                  href="/#case-studies"
-                  className="text-white/80 hover:text-accent transition-colors text-sm"
-                >
-                  Case Studies
+                <a href="/#case-studies" className="hover:text-white transition-colors">
+                  Scenarios
                 </a>
               </li>
               <li>
-                <a
-                  href="/#contact"
-                  className="text-white/80 hover:text-accent transition-colors text-sm"
-                >
-                  Contact
+                <a href="/#faq" className="hover:text-white transition-colors">
+                  FAQ
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h3 className="font-montserrat font-semibold text-lg mb-6 text-white">
-              AI Services
+          {/* Services & Sister Studio */}
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-boffin-tangerine mb-5">
+              Capabilities
             </h3>
-            <ul className="space-y-3">
-              <li className="text-white/80 text-sm">Customer Enquiry Assistant</li>
-              <li className="text-white/80 text-sm">Lead & Quote Follow-Up</li>
-              <li className="text-white/80 text-sm">Admin & Document Assistant</li>
-              <li className="text-white/80 text-sm">AI Consultancy & Crash Course</li>
-              <li className="text-white/80 text-sm">Managed AI Starter Package</li>
-              <li>
+            <ul className="space-y-3 text-sm text-boffin-muted">
+              <li>Customer Enquiry Assistant</li>
+              <li>Lead &amp; Quote Follow-Up</li>
+              <li>Admin &amp; Document Assistant</li>
+              <li>AI Consultancy &amp; Crash Course</li>
+              <li>Managed AI Starter Package</li>
+              <li className="pt-1">
                 <a
-                  href="/#contact"
-                  className="text-accent hover:text-accent/80 transition-colors text-sm font-medium"
+                  href="https://itboffins.com/free-tools/website-analyser"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-boffin-mint hover:text-white transition-colors font-mono text-xs"
                 >
-                  Free AI Review
+                  <span>Free Website Analyser</span>
+                  <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="font-montserrat font-semibold text-lg mb-6 text-white">
-              Get In Touch
+          {/* Direct Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-boffin-tangerine mb-5">
+              Studio Contact
             </h3>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <Phone className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+
+            <div className="space-y-3.5 text-sm">
+              <div className="flex items-start gap-3">
+                <Phone className="h-4 w-4 text-boffin-tangerine mt-1 flex-shrink-0" />
                 <div>
                   <a
                     href="tel:01908410917"
-                    className="text-white/90 hover:text-accent transition-colors text-sm"
+                    className="text-white hover:text-boffin-tangerine transition-colors font-mono"
                   >
                     01908 410917
                   </a>
-                  <p className="text-white/60 text-xs">Mon-Fri, 9am-6pm GMT</p>
+                  <p className="text-boffin-muted/75 text-xs">Mon–Fri, 09:00–17:30 UK</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+              <div className="flex items-start gap-3">
+                <Mail className="h-4 w-4 text-boffin-mint mt-1 flex-shrink-0" />
                 <div>
                   <a
                     href="mailto:info@aiboffins.co.uk"
-                    className="text-white/90 hover:text-accent transition-colors text-sm"
+                    className="text-white hover:text-boffin-mint transition-colors font-mono text-xs"
                   >
                     info@aiboffins.co.uk
                   </a>
-                  <p className="text-white/60 text-xs">We respond within 2 hours</p>
+                  <p className="text-boffin-muted/75 text-xs">Usually replies within 1 working day</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-white/90 text-sm">Milton Keynes, UK</p>
-                  <p className="text-white/60 text-xs">Serving teams nationwide</p>
+              <div className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 text-boffin-cyan mt-1 flex-shrink-0" />
+                <div className="text-boffin-muted text-xs leading-relaxed">
+                  Unit 20, Tanners Drive, Blakelands,
+                  <br />
+                  Milton Keynes, MK14 5BN
                 </div>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="mt-6">
-              <p className="text-white/80 text-sm mb-3">Follow us:</p>
-              <div className="flex space-x-3">
-                <a
-                  href="https://linkedin.com/company/aiboffins"
-                  className="bg-white/10 hover:bg-accent p-2 rounded-full transition-colors"
-                  aria-label="LinkedIn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.facebook.com/aiboffins"
-                  className="bg-white/10 hover:bg-accent p-2 rounded-full transition-colors"
-                  aria-label="Facebook"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Facebook className="h-4 w-4" />
-                </a>
-              </div>
+            <div className="flex items-center gap-2.5 pt-2">
+              <a
+                href="https://linkedin.com/company/aiboffins"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AI Boffins on LinkedIn"
+                className="w-9 h-9 border border-white/20 flex items-center justify-center text-boffin-muted hover:border-boffin-tangerine hover:text-boffin-tangerine transition-colors"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/aiboffins"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AI Boffins on Facebook"
+                className="w-9 h-9 border border-white/20 flex items-center justify-center text-boffin-muted hover:border-boffin-tangerine hover:text-boffin-tangerine transition-colors"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm text-white/70">
-              <p>&copy; {currentYear} AI Boffins. All rights reserved.</p>
-              <div className="flex space-x-4">
-                <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-accent transition-colors">Terms of Service</Link>
-                <Link href="/cookies" className="hover:text-accent transition-colors">Cookie Policy</Link>
-                <Link href="/gdpr" className="hover:text-accent transition-colors">GDPR</Link>
-              </div>
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-white/10 bg-boffin-void">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 font-mono text-[11px] text-boffin-muted/80">
+            <p>
+              &copy; {currentYear} IT Boffins Ltd (trading as AI Boffins) · Co. No. 12408554 (England &amp; Wales)
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/privacy" className="hover:text-boffin-tangerine transition-colors">
+                Privacy
+              </Link>
+              <Link href="/terms" className="hover:text-boffin-tangerine transition-colors">
+                Terms
+              </Link>
+              <Link href="/cookies" className="hover:text-boffin-tangerine transition-colors">
+                Cookies
+              </Link>
+              <Link href="/gdpr" className="hover:text-boffin-tangerine transition-colors">
+                GDPR
+              </Link>
             </div>
-
-            <Button
-              onClick={scrollToTop}
-              variant="outline"
-              size="sm"
-              className="border-white/20 text-white hover:bg-accent hover:border-accent bg-transparent"
-            >
-              <ArrowUp className="h-4 w-4 mr-1" />
-              Back to top
-            </Button>
           </div>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 border border-white/20 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-boffin-muted hover:border-boffin-mint hover:text-boffin-mint transition-colors"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+            <span>Back to top</span>
+          </button>
         </div>
       </div>
     </footer>
